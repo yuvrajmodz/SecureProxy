@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- @𝗩𝗭𝗥𝟳𝗫 -->
+<!-- @𝗫𝗲𝗻𝗼𝗻𝗦𝘆𝗻𝘁𝗮𝘅 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>{{ Title }}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='__logo_/logo.png') }}">
+    <link href="{{ url_for('static', filename='__servinfo/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="logo">SecureProxy</div>
+        <div></div>
+    </header>
+    
+    <div class="sidebar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/servers">Servers</a></li>
+        </ul>
+    </div>
+    
+    <div class="overlay"></div>
+    
+    <div class="main-content">
+        <h1 class="page-title">Server information</h1>
+        
+        <div class="servers-grid">
+            <div class="server-card">
+                <h2 class="server-location">
+                    <div class="flag-icon">🇪🇺</div>
+                    Poland / France
+                </h2>
+                <div class="server-details">
+                    <div class="server-info">
+                        <span class="status-label">Speed:</span>
+                        <span class="status-value status-fast">Fast</span>
+                    </div>
+                    <div class="server-info">
+                        <span class="status-label">Status:</span>
+                        <span class="status-value status-available">{{ Status }}</span>
+                    </div>
+                </div>
+                <p class="server-description">Dual-node server for ultra-fast access in Europe.</p>
+            </div>
+            
+            <div class="server-card">
+                <h2 class="server-location">
+                    <div class="flag-icon">🇺🇸</div>
+                    United States
+                </h2>
+                <div class="server-details">
+                    <div class="server-info">
+                        <span class="status-label">Speed:</span>
+                        <span class="status-value status-normal">Normal</span>
+                    </div>
+                    <div class="server-info">
+                        <span class="status-label">Status:</span>
+                        <span class="status-value status-available">{{ Status }}</span>
+                    </div>
+                </div>
+                <p class="server-description">Standard performance for general browsing in North America.</p>
+            </div>
+            
+            <div class="server-card">
+                <h2 class="server-location">
+                    <div class="flag-icon">🇸🇬</div>
+                    Singapore
+                </h2>
+                <div class="server-details">
+                    <div class="server-info">
+                        <span class="status-label">Speed:</span>
+                        <span class="status-value status-normal">Normal</span>
+                    </div>
+                    <div class="server-info">
+                        <span class="status-label">Status:</span>
+                        <span class="status-value status-available">{{ Status }}</span>
+                    </div>
+                </div>
+                <p class="server-description">Balanced server optimized for Asia-Pacific region.</p>
+            </div>
+            
+            <div class="server-card">
+                <h2 class="server-location">
+                    <div class="flag-icon">🇩🇪</div>
+                    Germany
+                </h2>
+                <div class="server-details">
+                    <div class="server-info">
+                        <span class="status-label">Speed:</span>
+                        <span class="status-value status-slow">Slow</span>
+                    </div>
+                    <div class="server-info">
+                        <span class="status-label">Status:</span>
+                        <span class="status-value status-available">{{ Status }}</span>
+                    </div>
+                </div>
+                <p class="server-description">Legacy server with limited capacity.</p>
+            </div>
+        </div>
+        
+        <p class="note">Server speed may vary based on location and load.</p>
+    </div>
+    
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.overlay');
+        
+        function toggleSidebar() {
+            hamburger.classList.toggle('active');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : 'auto';
+        }
+        
+        hamburger.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+        
+        const sidebarLinks = document.querySelectorAll('.sidebar ul li a');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    toggleSidebar();
+                }
+            });
+        });
+        
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && sidebar.classList.contains('active')) {
+                toggleSidebar();
+            }
+        });
+    </script>
+</body>
+</html>

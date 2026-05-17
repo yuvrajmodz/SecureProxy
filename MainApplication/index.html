@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<!-- @𝗩𝗭𝗥𝟳𝗫 -->
+<!-- @𝗫𝗲𝗻𝗼𝗻𝗦𝘆𝗻𝘁𝗮𝘅 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>{{ Title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='__logo_/logo.png') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="{{ url_for('static', filename='main/style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='__hashed/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="logo-text">Secure<span>Proxy</span></div>
+        </div>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+    
+    <div class="sidebar" id="sidebar">
+        <ul class="sidebar-nav">
+            <li class="sidebar-item">
+                <a href="/" class="sidebar-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="/servers" class="sidebar-link">
+                    <i class="fas fa-server"></i>
+                    <span>Servers</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="/about" class="sidebar-link">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="https://t.me/VZR7X" class="sidebar-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="/privacy-policy" class="sidebar-link">
+                    <i class="fas fa-lock"></i>
+                    <span>Privacy Policy</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Popup Overlay -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+            <h3 class="popup-title" id="popupTitle">Unblocking Website</h3>
+            <div class="spinner" id="loadingSpinner"></div>
+            <p id="popupMessage"></p>
+        </div>
+    </div>
+    
+    <main>
+        <section class="hero-section">
+            <h1 class="hero-title">Browse Securely</h1>
+            <p class="hero-subtitle">Access blocked content, bypass restrictions, and protect your identity online with our secure web proxy service.</p>
+        </section>
+        
+        <section class="input-card">
+            <form id="proxyForm">
+                <div class="form-group">
+                    <input type="text" id="urlInput" class="form-input" placeholder="Enter here" required>
+                    <label for="urlInput" class="form-label">Enter URL or Search</label>
+                </div>
+                <div class="form-group">
+                    <div class="custom-select-wrapper">
+                        <div class="custom-select">
+                            <div class="custom-select-trigger">
+                                <span id="selectedCountry">Poland/France - Fast Speed</span>
+                                <div class="arrow"></div>
+                            </div>
+                            <div class="custom-options">
+                                <span class="custom-option selected" data-value="pl">
+                                    <span class="country-flag">🇵🇱</span>
+                                    <span class="country-name">Poland/France - Fast Speed</span>
+                                </span>
+                                <span class="custom-option" data-value="us">
+                                    <span class="country-flag">🇺🇸</span>
+                                    <span class="country-name">United States - Normal Speed</span>
+                                </span>
+                                <span class="custom-option" data-value="sg">
+                                    <span class="country-flag">🇸🇬</span>
+                                    <span class="country-name">Singapore - Normal Speed</span>
+                                </span>
+                                <span class="custom-option" data-value="de">
+                                    <span class="country-flag">🇩🇪</span>
+                                    <span class="country-name">Germany - Slow Speed</span>
+                                </span>
+                            </div>
+                        </div>
+                        <label class="select-label">Select Proxy Location</label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="unblockBtn">
+                    <span>Browse Privately</span>
+                </button>
+            </form>
+        </section>
+        
+        <section class="popular-sites">
+    <h2 class="section-title">Popular Sites</h2>
+    <div class="sites-grid">
+        <a href="javascript:void(0)" class="site-item" data-url="https://www.youtube.com">
+            <div class="site-icon">
+                <i class="fab fa-youtube"></i>
+            </div>
+            <span class="site-name">YouTube</span>
+        </a>
+        <a href="javascript:void(0)" class="site-item" data-url="https://www.instagram.com">
+            <div class="site-icon">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <span class="site-name">Instagram</span>
+        </a>
+        <a href="javascript:void(0)" class="site-item" data-url="https://www.reddit.com">
+            <div class="site-icon">
+                <i class="fab fa-reddit"></i>
+            </div>
+            <span class="site-name">Reddit</span>
+        </a>
+        <a href="javascript:void(0)" class="site-item" data-url="https://www.facebook.com">
+            <div class="site-icon">
+                <i class="fab fa-facebook"></i>
+            </div>
+            <span class="site-name">Facebook</span>
+        </a>
+        <a href="javascript:void(0)" class="site-item" data-url="https://twitter.com">
+            <div class="site-icon">
+                <i class="fab fa-twitter"></i>
+            </div>
+            <span class="site-name">Twitter</span>
+        </a>
+        <a href="javascript:void(0)" class="site-item" data-url="https://www.tiktok.com">
+            <div class="site-icon">
+                <i class="fab fa-tiktok"></i>
+            </div>
+            <span class="site-name">TikTok</span>
+        </a>
+        <a href="javascript:void(0)" class="site-item" data-url="https://www.twitch.tv">
+            <div class="site-icon">
+                <i class="fab fa-twitch"></i>
+            </div>
+            <span class="site-name">Twitch</span>
+        </a>
+        <a href="javascript:void(0)" class="site-item" data-url="https://www.netflix.com">
+            <div class="site-icon">
+                <i class="fas fa-film"></i>
+            </div>
+            <span class="site-name">Netflix</span>
+        </a>
+    </div>
+</section>
+        
+        <section class="features-section">
+            <h2 class="section-title">Why Choose SecureProxy</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-desc">Our high-speed servers ensure minimal latency and maximum performance while browsing through our proxy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3 class="feature-title">100% Anonymous</h3>
+                    <p class="feature-desc">Browse privately with our secure proxy that never logs your activities or personal information.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="feature-title">Secure Connection</h3>
+                    <p class="feature-desc">All traffic is encrypted with 256-bit SSL for enterprise-grade protection against hackers and surveillance.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/about" class="footer-link">About</a>
+                <a href="/privacy-policy" class="footer-link">Privacy</a>
+                <a href="//t.me/VZR7X" class="footer-link">Contact</a>
+                <a href="//t.me/XenonSyntax" class="footer-link">Support</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const unblockBtn = document.getElementById('unblockBtn');
+        const proxyForm = document.getElementById('proxyForm');
+        const popupOverlay = document.getElementById('popupOverlay');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupMessage = document.getElementById('popupMessage');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        const getBaseUrl = () => {
+            return window.location.protocol + '//' + window.location.host;
+        };
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        });
+
+        overlay.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        unblockBtn.addEventListener('click', (e) => {
+            let x = e.clientX - e.target.getBoundingClientRect().left;
+            let y = e.clientY - e.target.getBoundingClientRect().top;
+            
+            let ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            
+            unblockBtn.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+
+        function showPopup(title, message, isError = false) {
+            popupTitle.textContent = title;
+            popupMessage.textContent = message;
+            
+            if (isError) {
+                popupMessage.classList.add('error-message');
+                loadingSpinner.style.display = 'none';
+            } else {
+                popupMessage.classList.remove('error-message');
+                loadingSpinner.style.display = 'block';
+            }
+            
+            popupOverlay.classList.add('active');
+        }
+
+        function hidePopup() {
+            popupOverlay.classList.remove('active');
+        }
+
+        function isValidUrl(url) {
+            try {
+                const parsedUrl = new URL(url);
+                return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        proxyForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const urlInput = document.getElementById('urlInput');
+            const url = urlInput.value.trim();
+            const country = document.getElementById('selectedCountryValue').value;
+            const base_url = getBaseUrl();
+            
+            if (!isValidUrl(url)) {
+                showPopup("Unblocking Website", "Please wait while we set up your secure connection...");
+
+            setTimeout(() => {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `${base_url}/`;
+                form.style.display = 'none';
+                
+                const urlField = document.createElement('input');
+                urlField.type = 'hidden';
+                urlField.name = 'url';
+                urlField.value = url;
+                form.appendChild(urlField);
+
+                const countryField = document.createElement('input');
+                countryField.type = 'hidden';
+                countryField.name = 'country';
+                countryField.value = country;
+                form.appendChild(countryField);
+                
+                document.body.appendChild(form);
+                form.submit();
+
+                }, 3000);
+                return;
+            }
+            
+            showPopup("Unblocking Website", "Please wait while we set up your secure connection...");
+            
+            setTimeout(() => {
+                // Create a form to submit POST data
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `${base_url}/`;
+                form.style.display = 'none';
+                
+                const urlField = document.createElement('input');
+                urlField.type = 'hidden';
+                urlField.name = 'url';
+                urlField.value = url;
+                form.appendChild(urlField);
+                
+                const countryField = document.createElement('input');
+                countryField.type = 'hidden';
+                countryField.name = 'country';
+                countryField.value = country;
+                form.appendChild(countryField);
+                
+                document.body.appendChild(form);
+                form.submit();
+                
+            }, 1000);
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+                
+                if (sidebar.classList.contains('active')) {
+                    menuToggle.classList.remove('active');
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.site-item').forEach(site => {
+            site.addEventListener('click', function(e) {
+                e.preventDefault();
+                const siteUrl = this.getAttribute('data-url');
+                if (siteUrl) {
+                    document.getElementById('urlInput').value = siteUrl;
+                    // Scroll to form
+                    document.querySelector('.input-card').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const customSelect = document.querySelector('.custom-select');
+            const selectTrigger = document.querySelector('.custom-select-trigger');
+            const options = document.querySelectorAll('.custom-option');
+            const selectedCountryText = document.getElementById('selectedCountry');
+            
+            selectTrigger.addEventListener('click', function() {
+                customSelect.classList.toggle('opened');
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!customSelect.contains(e.target)) {
+                    customSelect.classList.remove('opened');
+                }
+            });
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedCountryText.textContent = this.querySelector('.country-name').textContent;
+                    customSelect.classList.remove('opened');
+                    
+                    console.log('Selected country:', this.getAttribute('data-value'));
+                });
+            });
+            
+            const proxyForm = document.getElementById('proxyForm');
+            const hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'country';
+            hiddenInput.id = 'selectedCountryValue';
+            hiddenInput.value = 'pl'; // Default value
+            proxyForm.appendChild(hiddenInput);
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    document.getElementById('selectedCountryValue').value = this.getAttribute('data-value');
+                });
+            });
+        });
+    </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    function maskProxyUrl(destinationUrl) {
+        if (!destinationUrl.startsWith('http')) {
+            destinationUrl = 'https://' + destinationUrl;
+        }
+        
+        try {
+            const urlObj = new URL(destinationUrl);
+            history.replaceState(null, document.title, urlObj.toString());
+            
+            document.title = urlObj.hostname + ' - SecureProxy';
+            
+            console.log('URL masked to: ' + destinationUrl);
+        } catch (e) {
+            console.error('Invalid URL format', e);
+        }
+    }
+    
+    function redirectThroughProxy(url, country = 'pl') {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/';
+        form.style.display = 'none';
+        
+        const urlInput = document.createElement('input');
+        urlInput.type = 'hidden';
+        urlInput.name = 'url';
+        urlInput.value = url;
+        
+        const countryInput = document.createElement('input');
+        countryInput.type = 'hidden';
+        countryInput.name = 'country';
+        countryInput.value = country || 'pl';
+        
+        form.appendChild(urlInput);
+        form.appendChild(countryInput);
+        
+        document.body.appendChild(form);
+        
+        sessionStorage.setItem('proxyDestination', url);
+        
+        form.submit();
+        
+        document.body.removeChild(form);
+    }
+    
+    function setupPopularSites() {
+        const popularSites = [
+            { selector: '.fa-youtube', url: 'https://www.youtube.com', name: 'YouTube' },
+            { selector: '.fa-instagram', url: 'https://www.instagram.com', name: 'Instagram' },
+            { selector: '.fa-reddit', url: 'https://www.reddit.com', name: 'Reddit' },
+            { selector: '.fa-facebook', url: 'https://www.facebook.com', name: 'Facebook' },
+            { selector: '.fa-twitter', url: 'https://twitter.com', name: 'Twitter' },
+            { selector: '.fa-tiktok', url: 'https://www.tiktok.com', name: 'TikTok' },
+            { selector: '.fa-twitch', url: 'https://www.twitch.tv', name: 'Twitch' },
+            { selector: '.fa-film', url: 'https://www.netflix.com', name: 'Netflix' }
+        ];
+        
+        const siteItems = document.querySelectorAll('.site-item');
+        
+        siteItems.forEach((item, index) => {
+            if (popularSites[index]) {
+                const site = popularSites[index];
+                
+                const icon = item.querySelector(site.selector);
+                if (icon) {
+                    item.setAttribute('href', 'javascript:void(0)');
+                    
+                    item.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        const selectedCountry = document.getElementById('selectedCountryValue')?.value || 'pl';
+                        
+                        redirectThroughProxy(site.url, selectedCountry);
+                    });
+                }
+            }
+        });
+    }
+    
+    function setupProxyForm() {
+        const proxyForm = document.getElementById('proxyForm');
+        if (proxyForm) {
+            proxyForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const urlInput = document.getElementById('urlInput');
+                const url = urlInput.value.trim();
+                const country = document.getElementById('selectedCountryValue')?.value || 'pl';
+                
+                if (url) {
+                    redirectThroughProxy(url, country);
+                }
+            });
+        }
+    }
+    
+    function checkForRedirectCompletion() {
+        const destination = sessionStorage.getItem('proxyDestination');
+        if (destination) {
+            sessionStorage.removeItem('proxyDestination');
+            
+            maskProxyUrl(destination);
+        }
+    }
+    
+    // Initialize everything
+    setupPopularSites();
+    setupProxyForm();
+    checkForRedirectCompletion();
+});
+</script>
+</body>
+</html>

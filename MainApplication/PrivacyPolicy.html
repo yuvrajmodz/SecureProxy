@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- @𝗩𝗭𝗥𝟳𝗫 -->
+<!-- @𝗫𝗲𝗻𝗼𝗻𝗦𝘆𝗻𝘁𝗮𝘅 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>{{ Title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='__logo_/logo.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='__policy/privacy.css') }}" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <h1>SecureProxy</h1>
+        <nav>
+            <a href="/" class="btn">Home</a>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h2>Privacy Policy</h2>
+            <p>At SecureProxy, your privacy is our priority. Read about our strict no-logs approach to proxy services.</p>
+        </section>
+        
+        <div class="policy-content">
+            <section class="policy-section" id="section-intro">
+                <p>At SecureProxy, accessible from Worldwide, the privacy of our visitors is of extreme importance to us. This Privacy Policy document outlines the types of information that is collected and recorded by SecureProxy and how we use it.</p>
+            </section>
+            
+            <section class="policy-section" id="section-1">
+                <h3>1. No Logs Policy</h3>
+                <p>We do not log or store any user data, browsing history, IP addresses, or any personally identifiable information. All browsing activities through SecureProxy are completely anonymous.</p>
+            </section>
+            
+            <section class="policy-section" id="section-2">
+                <h3>2. Cookies</h3>
+                <p>SecureProxy does not use cookies or any form of local storage to track users. We believe in true privacy and avoid all forms of data tracking.</p>
+            </section>
+            
+            <section class="policy-section" id="section-3">
+                <h3>3. Third-Party Services</h3>
+                <p>We do not integrate or share user data with third-party services or analytics providers.</p>
+            </section>
+            
+            <section class="policy-section" id="section-4">
+                <h3>4. Data Security</h3>
+                <p>Since we do not collect any data, there is no risk of data leaks or breaches. All traffic is routed securely through our proxy servers without storing any content.</p>
+            </section>
+            
+            <section class="policy-section" id="section-5">
+                <h3>5. Children's Information</h3>
+                <p>SecureProxy does not knowingly collect any personal identifiable information from children under the age of 13. If you think your child provided this kind of information, please contact us immediately.</p>
+            </section>
+            
+            <section class="policy-section" id="section-6">
+                <h3>6. Consent</h3>
+                <p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
+            </section>
+            
+            <section class="policy-section" id="section-7">
+                <h3>7. Changes</h3>
+                <p>Any updates to this Privacy Policy will be posted on this page with a new effective date.</p>
+            </section>
+            
+            <div class="effective-date">
+                <p>Effective Date: April 20, 2025</p>
+            </div>
+        </div>
+        
+        <div class="back-to-home">
+            <a href="/" class="btn">Back to Home</a>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2025 SecureProxy. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll for links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                        return;
+                    }
+                    
+                    const target = document.querySelector(targetId);
+                    if(target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Fade in animation for policy sections
+            const sections = document.querySelectorAll('.policy-section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeUp 0.8s ease-out forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

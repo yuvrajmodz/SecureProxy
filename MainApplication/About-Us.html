@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- @𝗩𝗭𝗥𝟳𝗫 -->
+<!-- @𝗫𝗲𝗻𝗼𝗻𝗦𝘆𝗻𝘁𝗮𝘅 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>{{ Title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='__logo_/logo.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='__about/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="/" class="logo">
+            <div class="logo-icon">S</div>
+            <span>SecureProxy</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="https://t.me/VZR7X">Contact</a></li>
+        </ul>
+        <div class="menu-toggle">&#9776;</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Gateway to Internet Freedom</h1>
+            <p>Browse anonymously, access blocked content, and protect your privacy with the most reliable web proxy service available.</p>
+            <a href="/" class="btn">Start Browsing Anonymously</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- About Section -->
+        <section class="about-section">
+            <h2>About SecureProxy</h2>
+            <p>SecureProxy is a free web-based proxy service built to help you bypass restrictions, access blocked websites, and browse the internet privately. Just like Proxyium, we prioritize simplicity, speed, and user privacy. Whether you want to access social media, watch videos, or visit restricted websites, SecureProxy has got your back—without storing any of your data.</p>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>No Logs</h3>
+                <p>We don't track your activities, store your IP address, or collect any of your personal data. Your browsing remains completely private.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Browsing</h3>
+                <p>Our optimized servers ensure that your browsing experience remains smooth and fast, without compromising your privacy.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Global Access</h3>
+                <p>Access any website from anywhere in the world, bypassing local restrictions and censorship with just a click.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💯</div>
+                <h3>100% Free</h3>
+                <p>SecureProxy is and will always remain completely free for everyone to use, with no hidden charges or premium features.</p>
+            </div>
+        </section>
+
+        <!-- Why We Exist Section -->
+        <section class="why-section">
+            <h2>Why We Exist</h2>
+            <p>The internet is becoming increasingly restricted, censored, and monitored. We created SecureProxy to bring back digital freedom. Our goal is to provide a seamless and private web experience for users around the world—without logging anything you do.</p>
+            <h3>No Sign-Up. No Logs. No Limits.</h3>
+            <p>SecureProxy doesn't require registration, doesn't track your IP, and doesn't log any of your activity. Just enter a URL, hit go, and enjoy full access to the web—securely and anonymously.</p>
+            <h3>Built for Everyone</h3>
+            <p>From students accessing blocked content to professionals needing privacy, SecureProxy is designed for all. And best of all? It's 100% free—forever.</p>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Ready to Browse Freely?</h2>
+            <p>Experience the internet as it was meant to be—open, private, and accessible to everyone.</p>
+            <a href="/" class="btn">Start Browsing Anonymously</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <a href="#">
+                    <div class="logo-icon">S</div>
+                    SecureProxy
+                </a>
+                <p>Your trusted gateway to internet freedom.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 SecureProxy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+
+            // Add scroll animations
+            const sections = document.querySelectorAll('.about-section, .features, .why-section, .cta-section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Shrink nav on scroll
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 100) {
+                    nav.style.padding = '0.7rem 5%';
+                } else {
+                    nav.style.padding = '1rem 5%';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
